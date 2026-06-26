@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>钢丝绳破断拉力速查</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>钢丝绳破断拉力速查</h1>
+      <p class="subtitle">GB/T 20118-2025 附录C</p>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="forward">正向查询</button>
+        <button class="tab" data-tab="reverse">反查筛选</button>
+      </div>
+
+      <div id="tab-forward" class="tab-content">
+        <div class="form-group">
+          <label for="structure">结构型式</label>
+          <select id="structure"></select>
+        </div>
+        <div class="form-group">
+          <label for="diameter">公称直径 mm</label>
+          <select id="diameter"></select>
+        </div>
+        <div class="form-group">
+          <label for="grade">钢丝绳级别</label>
+          <select id="grade"></select>
+        </div>
+        <div class="form-group">
+          <label for="core">芯类型</label>
+          <select id="core"></select>
+        </div>
+        <div id="table-wrap" class="table-wrap"></div>
+      </div>
+
+      <div id="tab-reverse" class="tab-content hidden">
+        <div class="form-group">
+          <label for="min-force">最小破断拉力 kN</label>
+          <input type="number" id="min-force" value="100" step="1" min="0" />
+        </div>
+        <div class="form-group">
+          <label for="rv-structure">结构型式</label>
+          <select id="rv-structure"><option value="">全部</option></select>
+        </div>
+        <div class="form-group">
+          <label for="rv-grade">钢丝绳级别</label>
+          <select id="rv-grade"><option value="">全部</option></select>
+        </div>
+        <div class="form-group">
+          <label for="rv-core">芯类型</label>
+          <select id="rv-core"><option value="">全部</option></select>
+        </div>
+        <button id="rv-search" class="btn">筛选</button>
+        <div id="rv-count" class="rv-count hidden"></div>
+        <div id="rv-results" class="rv-results"></div>
+      </div>
+    </main>
+  </body>
+</html>
