@@ -2,7 +2,7 @@
 name = "steel-wire-rope"
 version = "0.1.0"
 description = "钢丝绳破断拉力速查 - GB/T 20118-2025 附录C"
-authors = ["you"]
+authors = ["yandongqiang"]
 edition = "2021"
 
 [lib]

@@ -17,6 +17,10 @@ const elRvSearch = document.getElementById("rv-search");
 const elRvCount = document.getElementById("rv-count");
 const elRvResults = document.getElementById("rv-results");
 
+function isMobile() {
+  return window.innerWidth <= 768;
+}
+
 function curSub() {
   const val = elStructure.value;
   for (const s of specs) {
@@ -90,7 +94,59 @@ function buildForceColumns(table) {
   return cols;
 }
 
+function renderMobileResult() {
+  if (!currentTable) { elTableWrap.innerHTML = ""; return; }
+
+  const table = currentTable;
+  const selDia = parseFloat(elDiameter.value);
+  const selGrade = parseInt(elGrade.value);
+  const selCore = elCore.value;
+  const isWs = selCore.includes("钢芯") || selCore.includes("IWRC") || selCore.includes("WSC");
+
+  const row = table.rows.find(r => r.diameter === selDia);
+  const gi = table.grades.indexOf(selGrade);
+
+  if (!row || gi < 0) {
+    elTableWrap.innerHTML = '<div class="mobile-no-data">无数据</div>';
+    return;
+  }
+
+  let weight, force;
+  if (isWs) {
+    weight = row.weight_ws != null && row.weight_ws > 0 ? row.weight_ws : row.weight_fc;
+    force = row.force_ws ? row.force_ws[gi] : row.force_fc[gi];
+  } else {
+    weight = row.weight_fc;
+    force = row.force_fc[gi];
+  }
+
+  if (!force || force === 0) {
+    elTableWrap.innerHTML = '<div class="mobile-no-data">该规格无数据</div>';
+    return;
+  }
+
+  const cur = curSub();
+  const strand = cur ? cur.sub.strand : "";
+
+  elTableWrap.innerHTML = `
+    <div class="mobile-result">
+      <div class="mr-row"><span class="mr-lbl">结构型式</span><span class="mr-val">${elStructure.value}</span></div>
+      <div class="mr-row"><span class="mr-lbl">股结构</span><span class="mr-val">${strand}</span></div>
+      <div class="mr-row"><span class="mr-lbl">公称直径</span><span class="mr-val">${selDia} mm</span></div>
+      <div class="mr-row"><span class="mr-lbl">芯类型</span><span class="mr-val">${selCore}</span></div>
+      <div class="mr-row"><span class="mr-lbl">钢丝绳级别</span><span class="mr-val">${selGrade}</span></div>
+      <div class="mr-row"><span class="mr-lbl">参考重量</span><span class="mr-val">${fmtWeight(weight)} kg/100m</span></div>
+      <div class="mr-row mr-highlight"><span class="mr-lbl">最小破断拉力</span><span class="mr-val">${fmtForce(force)} kN</span></div>
+    </div>
+  `;
+}
+
 function renderTable() {
+  if (isMobile()) {
+    renderMobileResult();
+    return;
+  }
+
   if (!currentTable) { elTableWrap.innerHTML = ""; return; }
 
   const table = currentTable;
@@ -289,3 +345,4 @@ elRvSearch.addEventListener("click", doReverseLookup);
 elMinForce.addEventListener("keydown", e => { if (e.key === "Enter") doReverseLookup(); });
 
 window.addEventListener("DOMContentLoaded", init);
+window.addEventListener("resize", () => { if (currentTable) renderTable(); });

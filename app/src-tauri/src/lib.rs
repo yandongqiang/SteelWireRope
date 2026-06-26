@@ -229,7 +229,7 @@ fn reverse_lookup(
     min_force: f64,
     structure: Option<&str>,
     grade: Option<u32>,
-    core_type: Option<&str>,
+    _core_type: Option<&str>,
 ) -> Vec<ReverseResult> {
     let specs = get_all_specs();
     let mut results = Vec::new();

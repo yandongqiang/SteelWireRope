@@ -27,6 +27,13 @@ h1 {
   text-align: center;
   font-size: 12px;
   color: #888;
+  margin-bottom: 2px;
+}
+
+.author {
+  text-align: center;
+  font-size: 11px;
+  color: #aaa;
   margin-bottom: 14px;
 }
 
@@ -223,6 +230,7 @@ h1 {
   :root { color: #e0e0e0; background: #1a1a2e; }
   h1 { color: #e8e8e8; }
   .subtitle { color: #999; }
+  .author { color: #777; }
   .tab { color: #999; }
   .tab.active { color: #6ea8fe; border-bottom-color: #6ea8fe; }
   .tab:hover { color: #6ea8fe; }
@@ -243,4 +251,114 @@ h1 {
   .data-table .row-dim .dia-cell { color: #555; background: #161628; }
   .data-table .cell-hl { background: #6a3030 !important; color: #e0e0e0; }
   .data-table .row-dim .cell-hl { background: #6a3030 !important; color: #e0e0e0; }
+}
+
+.mobile-no-data {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+  font-size: 14px;
+}
+
+.mobile-result {
+  margin-top: 12px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.mr-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #eee;
+}
+
+.mr-row:last-child { border-bottom: none; }
+
+.mr-lbl {
+  color: #666;
+}
+
+.mr-val {
+  font-weight: 500;
+  color: #1a1a2e;
+}
+
+.mr-highlight {
+  background: #fff5f5;
+}
+
+.mr-highlight .mr-lbl {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.mr-highlight .mr-val {
+  color: #c0392b;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mobile-result { background: #22223a; border-color: #444; }
+  .mr-row { border-color: #3a3a4e; }
+  .mr-lbl { color: #aaa; }
+  .mr-val { color: #e0e0e0; }
+  .mr-highlight { background: #3a2020; }
+  .mr-highlight .mr-lbl { color: #f5a0a0; }
+  .mr-highlight .mr-val { color: #f5a0a0; }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px 12px;
+  }
+
+  h1 { font-size: 16px; }
+  .subtitle { font-size: 11px; }
+  .author { font-size: 10px; margin-bottom: 10px; }
+
+  .tabs { margin-bottom: 8px; }
+  .tab { font-size: 14px; padding: 8px 0; }
+
+  .form-group {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 6px;
+  }
+
+  .form-group label {
+    width: auto;
+    text-align: left;
+    padding-right: 0;
+    margin-bottom: 2px;
+    font-size: 12px;
+  }
+
+  .form-group select,
+  .form-group input[type="number"] {
+    max-width: none;
+    width: 100%;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .btn {
+    padding: 10px 0;
+    font-size: 15px;
+  }
+
+  .rv-results {
+    max-height: none;
+  }
+
+  .rv-card {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .rv-card .rv-head { font-size: 13px; }
 }

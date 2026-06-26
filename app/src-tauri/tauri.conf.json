@@ -12,7 +12,7 @@
       {
         "title": "钢丝绳破断拉力速查 - GB/T 20118-2025 附录C",
         "width": 560,
-        "height": 580,
+        "height": 640,
         "resizable": true
       }
     ],
@@ -23,6 +23,8 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "publisher": "yandongqiang",
+    "copyright": "Copyright © 2026 yandongqiang",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
